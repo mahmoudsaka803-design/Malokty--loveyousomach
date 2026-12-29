@@ -9,7 +9,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at center, #4a0d1c 0%, #160206 100%);
+      background: radial-gradient(circle at center, #2e0814 0%, #0d0104 100%);
       color: #fff3e8;
       overflow: hidden;
       display: flex;
@@ -20,7 +20,7 @@
 
     .hidden { display: none !important; }
 
-    /* ===== مرحلة الممر الـ 3D ===== */
+    /* ممر الـ 3D الحقيقي */
     #step-gallery {
       position: fixed;
       inset: 0;
@@ -28,223 +28,231 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 16px 32px;
+      padding: 20px 10px 25px;
       z-index: 2;
     }
 
+    .corridor-header {
+      margin-bottom: 10px;
+      z-index: 20;
+    }
     .corridor-header h1 {
-      font-size: 1.5rem;
-      color: #ffe3cc;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+      font-size: 1.35rem;
+      color: #ffd1c4;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
     }
     .corridor-header p {
-      font-size: 0.92rem;
-      color: #f7dfd0;
-      opacity: 0.9;
+      font-size: 0.85rem;
+      color: #ffb5a7;
     }
 
-    .scene {
+    .scene-container {
       position: relative;
       width: 100%;
       flex: 1;
-      perspective: 750px;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 900px;
+      overflow: hidden;
     }
 
-    .corridor {
+    .tunnel-road {
+      position: absolute;
+      bottom: 0;
+      width: 80px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(255, 181, 167, 0.15));
+      clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    }
+
+    .tunnel-walls {
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .frame-3d {
+    .wall-frame {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 190px;
-      height: 245px;
-      margin-left: -95px;
-      margin-top: -122px;
-      border-radius: 16px;
+      width: 140px;
+      height: 180px;
+      margin-top: -90px;
+      margin-left: -70px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 3px solid rgba(255, 240, 230, 0.9);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
-      background: #24070d;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-      transform-style: preserve-3d;
+      border: 3px solid #ffcad4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      background: #1a050b;
       backface-visibility: hidden;
+      transition: transform 0.6s ease, opacity 0.6s ease;
     }
-    .frame-3d img {
+
+    .wall-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .frame-cap {
+
+    .frame-caption {
       position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 14px 8px 8px;
-      font-size: 0.82rem;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 6px;
+      font-size: 0.75rem;
       font-weight: 700;
-      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      background: rgba(0,0,0,0.75);
       color: #fff;
     }
 
-    .corridor-controls {
+    /* الشخصيات اللي ماشية في الممر */
+    .walking-figures {
+      position: absolute;
+      bottom: 10%;
+      z-index: 10;
+      pointer-events: none;
+      transition: transform 0.6s ease;
+    }
+    .figure-couple {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+      animation: bounceCouple 2s infinite ease-in-out;
+    }
+    @keyframes bounceCouple {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .controls-bar {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      z-index: 10;
+      z-index: 20;
     }
-    .controls-row {
+    .btn-group {
       display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* ===== باقي الكروت ===== */
+    /* الكروت */
     .card {
-      width: 92%;
-      max-width: 420px;
+      width: 90%;
+      max-width: 400px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(12px);
-      border-radius: 24px;
-      padding: 28px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
       z-index: 5;
-      animation: fadeIn 0.6s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 0.95rem;
+      padding: 10px 20px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      background: linear-gradient(135deg, #ff477e, #b5179e);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
     }
     .btn-secondary {
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.15);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-
-    .choice-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-      min-height: 110px;
     }
 
     .letter-box {
-      background: #fff8f1;
-      color: #3a121a;
-      border-radius: 18px;
-      padding: 20px 16px;
+      background: #fff8f6;
+      color: #2b0b12;
+      border-radius: 16px;
+      padding: 18px;
       margin-top: 15px;
-      border: 2px dashed #d48c98;
+      border: 2px dashed #f7a399;
       text-align: center;
-      max-height: 360px;
-      overflow-y: auto;
     }
-    .letter-box h2 { color: #9e1b32; margin-bottom: 10px; font-size: 1.3rem; }
-    .letter-box p { color: #3a121a; font-size: 0.96rem; line-height: 1.9; }
+    .letter-box p { line-height: 1.8; font-size: 0.95rem; }
 
     .heart {
       position: fixed;
       top: -20px;
-      font-size: 22px;
-      animation: fall linear forwards;
-      z-index: 1;
+      font-size: 20px;
       pointer-events: none;
+      animation: floatHeart linear forwards;
     }
-    @keyframes fall {
-      to { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    @keyframes floatHeart {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- المرحلة 1: ممر الذكريات الـ 3D -->
+  <!-- المرحلة 1: ممر الـ 3D -->
   <div id="step-gallery">
     <div class="corridor-header">
-      <h1>أحلى صدفة في حياتي ❣️</h1>
-      <p id="mem-counter">1 / 26</p>
+      <h1>ممر ذكرياتنا سوا ❣️</h1>
+      <p id="mem-number">1 / 26</p>
     </div>
 
-    <div class="scene" id="scene">
-      <div class="corridor" id="corridor"></div>
-    </div>
-
-    <div class="corridor-controls">
-      <div class="controls-row">
-        <button class="btn btn-secondary" onclick="prevMemory()">السابق ➡️</button>
-        <button class="btn btn-primary" onclick="nextMemory()">كملي الرحلة ⬅️</button>
+    <div class="scene-container">
+      <div class="tunnel-road"></div>
+      <div class="tunnel-walls" id="tunnel"></div>
+      <div class="walking-figures" id="figures">
+        <div class="figure-couple">🚶‍♂️‍❤️‍🚶‍♀️</div>
       </div>
-      <button class="btn btn-secondary" style="font-size:0.82rem; padding:7px 16px;" onclick="skipToQuestion()">تخطي للسؤال ⏭️</button>
+    </div>
+
+    <div class="controls-bar">
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="moveStep(-1)">الوراء ➡️</button>
+        <button class="btn btn-primary" onclick="moveStep(1)">القدام ⬅️</button>
+      </div>
+      <button class="btn btn-secondary" style="font-size:0.75rem; padding:6px 14px;" onclick="skipToQuestion()">تخطي للسؤال ⏭️</button>
     </div>
   </div>
 
-  <!-- المرحلة 2: لعبة السؤال -->
+  <!-- المرحلة 2: السؤال -->
   <div id="step-question" class="card hidden">
-    <h1>سؤال صريح يا ملوكتي 😌❣️</h1>
-    <p id="question-sub">بتحبيني ولا لأ؟</p>
-
-    <div class="choice-box">
+    <h2>سؤال مهم من حمودي 😌❣️</h2>
+    <p style="margin-top:10px; font-size:1.1rem;">بتحبيني يا ملوكتي؟</p>
+    <div style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
       <button id="yes-btn" class="btn btn-primary" onclick="sayYes()">أكيد بحبك ❣️</button>
       <button id="no-btn" class="btn btn-secondary" onclick="sayNo()">لأ</button>
     </div>
   </div>
 
-  <!-- المرحلة 3: الرسالة النهائية -->
+  <!-- المرحلة 3: الرسالة -->
   <div id="step-letter" class="card hidden">
-    <h1>كنت عارف إنك هتدوسي أيوة 😌❣️</h1>
+    <h2>كنت عارف إنك هتدوسي أيوة 😌❣️</h2>
     <div class="letter-box">
-      <h2>To My Favorite Person ❣️</h2>
       <p>
-        عارفة يا ملوكتي؟<br>
-        من يوم ما دخلتي حياتي وكل حاجة فيها بقى ليها طعم تاني،<br>
-        أنتِ الضحكة اللي بتهون أي يوم طويل،<br>
-        والونس اللي مابتعبش منه أبداً مهما حصل.<br><br>
-        ممكن أكون أوقات بتعصب أو بتصرف بغباء،<br>
-        بس اللي متأكد منه طول الوقت إني ماقدرش أتخيل يومي من غيرك،<br>
-        وإن كل سنة جاية مش عايز فيها غير إني أشوفك مبسوطة وجنبي.<br><br>
-        ربنا يخليكي ليا يا أحلى وأحن ملوكتي في الدنيا كلها ❣️❣️❣️
+        ملوكتي حبيبتي،<br>
+        أنتِ أجمل حاجة حصلت في حياتي،<br>
+        معاكي عرفت يعني إيه ضحكة من القلب وونس حقيقي.<br>
+        مش قادر أتخيل يومي من غيرك،<br>
+        وربنا يقدرني وأسعدك دايماً يا رب ❣️❣️❣️
       </p>
     </div>
   </div>
 
   <script>
     const memories = [
-      { img: "https://i.postimg.cc/JzwFrH0L/IMG-1514.jpg", cap: "بداية حكايتنا الحلوة ❣️" },
-      { img: "https://i.postimg.cc/2SptkLyV/IMG-1516.jpg", cap: "أحلى ضحكة في الدنيا 😍" },
+      { img: "https://i.postimg.cc/JzwFrH0L/IMG-1514.jpg", cap: "بداية حكايتنا ❣️" },
+      { img: "https://i.postimg.cc/2SptkLyV/IMG-1516.jpg", cap: "أحلى ضحكة 😍" },
       { img: "https://i.postimg.cc/BnWzSP6r/IMG-1522.jpg", cap: "ذكرياتنا سوا ❣️" },
-      { img: "https://i.postimg.cc/CLntpsFm/IMG-1864.jpg", cap: "كل يوم معاكي أحلى ✨" },
+      { img: "https://i.postimg.cc/CLntpsFm/IMG-1864.jpg", cap: "كل يوم أحلى ✨" },
       { img: "https://i.postimg.cc/3J06QFKb/IMG-1865.jpg", cap: "ضحكتك بتهون الدنيا 🥰" },
       { img: "https://i.postimg.cc/7YJcrnxW/IMG-2122.jpg", cap: "مفيش زيك يا ملوكتي ❣️" },
-      { img: "https://i.postimg.cc/sxqNZvJL/IMG-3055.jpg", cap: "أحلى صدفة في حياتي ❤️" },
+      { img: "https://i.postimg.cc/sxqNZvJL/IMG-3055.jpg", cap: "أحلى صدفة ❤️" },
       { img: "https://i.postimg.cc/bNSMf9zM/IMG-3389.jpg", cap: "الونس كله معاكي 🌹" },
       { img: "https://i.postimg.cc/d3pxTL92/IMG-3423.jpg", cap: "يوم ما يتنسيش ✨" },
       { img: "https://i.postimg.cc/j2mFJLhM/IMG-3425.jpg", cap: "حكايتنا ملهاش نهاية ❣️" },
@@ -254,72 +262,67 @@
       { img: "https://i.postimg.cc/wvWPgWyn/IMG-3576.jpg", cap: "دايماً في قلبي 🥰" },
       { img: "https://i.postimg.cc/bwbKkHWb/IMG-3918.jpg", cap: "لقطة من القلب ❣️" },
       { img: "https://i.postimg.cc/Pqj04vnM/IMG-3923.jpg", cap: "سند وونس ✨" },
-      { img: "https://i.postimg.cc/ncNyXwRC/IMG-3924.jpg", cap: "أحلى ملوكتي في الدنيا 🌹" },
-      { img: "https://i.postimg.cc/BnDdHckj/IMG-3925.jpg", cap: "حب يكبر كل يوم ❣️" },
+      { img: "https://i.postimg.cc/ncNyXwRC/IMG-3924.jpg", cap: "أحلى ملوكتي 🌹" },
+      { img: "https://i.postimg.cc/BnDdHckj/IMG-3925.jpg", cap: "حب بيكبر كل يوم ❣️" },
       { img: "https://i.postimg.cc/ZYstSq6T/IMG-4070.png", cap: "ذكرى عزيزة أوي ❤️" },
       { img: "https://i.postimg.cc/xTkrTSPv/IMG-4085.jpg", cap: "مفيش أغلى منك 😍" },
-      { img: "https://i.postimg.cc/KvKXvy55/IMG-4088.jpg", cap: "معاكي بحس إني في بيتي ❣️" },
-      { img: "https://i.postimg.cc/SNHBntZ3/IMG-4091.jpg", cap: "كل لحظة معاكي نعمة ✨" },
+      { img: "https://i.postimg.cc/KvKXvy55/IMG-4088.jpg", cap: "معاكي في بيتي ❣️" },
+      { img: "https://i.postimg.cc/SNHBntZ3/IMG-4091.jpg", cap: "كل لحظة نعمة ✨" },
       { img: "https://i.postimg.cc/zXLmX1k6/IMG-4096.jpg", cap: "عيونك أحلى حاجة 🥰" },
       { img: "https://i.postimg.cc/gjTfqMGg/IMG-4297.jpg", cap: "ضحكة من القلب ❣️" },
       { img: "https://i.postimg.cc/4xC0fHyH/IMG-9704.jpg", cap: "سوا دايماً إن شاء الله ❤️" },
-      { img: "https://i.postimg.cc/XYMPjBqd/IMG-9711.jpg", cap: "ولسه الجاي أحلى وأحلى ❣️✨" }
+      { img: "https://i.postimg.cc/XYMPjBqd/IMG-9711.jpg", cap: "ولسه الجاي أحلى ❣️✨" }
     ];
 
-    const corridor = document.getElementById("corridor");
-    const counterEl = document.getElementById("mem-counter");
-    let current = 0;
+    const tunnel = document.getElementById("tunnel");
+    const figBox = document.getElementById("figures");
+    const numEl = document.getElementById("mem-number");
+    let currentStep = 0;
 
-    const frames = memories.map((m) => {
+    const frames = memories.map((m, i) => {
       const el = document.createElement("div");
-      el.className = "frame-3d";
-      el.innerHTML = `<img src="${m.img}" alt="memory"><div class="frame-cap">${m.cap}</div>`;
-      corridor.appendChild(el);
+      el.className = "wall-frame";
+      el.innerHTML = `<img src="${m.img}"><div class="frame-caption">${m.cap}</div>`;
+      tunnel.appendChild(el);
       return el;
     });
 
-    function renderCorridor() {
-      counterEl.innerText = `${current + 1} / ${memories.length}`;
-      frames.forEach((el, i) => {
-        const diff = i - current;
-        if (diff < 0) {
-          el.style.transform = `translate3d(0px, 0px, 350px) scale(1.25)`;
-          el.style.opacity = "0";
-          el.style.zIndex = "0";
-          el.style.pointerEvents = "none";
-        } else if (diff === 0) {
-          el.style.transform = `translate3d(0px, 0px, 0px) rotateY(0deg)`;
-          el.style.opacity = "1";
-          el.style.zIndex = "100";
-          el.style.pointerEvents = "auto";
-        } else {
-          const side = i % 2 === 0 ? 1 : -1;
-          const x = side * (95 + Math.min(diff, 4) * 32);
-          const z = -diff * 240;
-          const rotY = side * -22;
-          const opacity = diff > 5 ? 0 : Math.max(0.18, 1 - diff * 0.2);
+    function updateView() {
+      numEl.innerText = `${currentStep + 1} / ${memories.length}`;
+      
+      const figX = (currentStep / Math.max(1, memories.length - 1)) * 260 - 130;
+      figBox.style.transform = `translateX(${figX}px)`;
 
-          el.style.transform = `translate3d(${x}px, ${-diff * 8}px, ${z}px) rotateY(${rotY}deg)`;
-          el.style.opacity = opacity;
-          el.style.zIndex = String(100 - diff);
-          el.style.pointerEvents = "none";
+      frames.forEach((el, index) => {
+        const offset = index - currentStep;
+        
+        if (offset < 0) {
+          el.style.transform = `translate3d(0, 0, 500px) scale(1.4)`;
+          el.style.opacity = "0";
+        } else if (offset === 0) {
+          el.style.transform = `translate3d(0, 5px, 0) scale(1.1)`;
+          el.style.opacity = "1";
+        } else {
+          const side = offset % 2 === 0 ? 1 : -1;
+          const xPos = side * (125 + Math.min(offset, 4) * 35);
+          const zPos = -offset * 320;
+          const rotY = side * -30;
+
+          el.style.transform = `translate3d(${xPos}px, -15px, ${zPos}px) rotateY(${rotY}deg)`;
+          el.style.opacity = offset > 6 ? "0" : Math.max(0.1, 1 - offset * 0.15);
         }
       });
     }
 
-    function nextMemory() {
-      if (current < memories.length - 1) {
-        current++;
-        renderCorridor();
-      } else {
+    function moveStep(dir) {
+      if (dir > 0 && currentStep < memories.length - 1) {
+        currentStep++;
+        updateView();
+      } else if (dir < 0 && currentStep > 0) {
+        currentStep--;
+        updateView();
+      } else if (dir > 0 && currentStep >= memories.length - 1) {
         skipToQuestion();
-      }
-    }
-
-    function prevMemory() {
-      if (current > 0) {
-        current--;
-        renderCorridor();
       }
     }
 
@@ -328,50 +331,30 @@
       document.getElementById("step-question").classList.remove("hidden");
     }
 
-    renderCorridor();
-
-    const noMessages = [
-      "متأكدة يا ملوكتي؟ 🤔",
-      "فكري تاني كده! 🤨",
-      "بطلي دلع ودوسي أيوة 😂",
-      "خلاص مفيش مفر من حمودي 😌❣️",
-      "أنا قولتلك مفيش غير اختيار واحد! ❣️"
-    ];
-    let noCount = 0;
-    let yesScale = 1;
+    updateView();
 
     function sayNo() {
-      const sub = document.getElementById("question-sub");
-      const yesBtn = document.getElementById("yes-btn");
-      const noBtn = document.getElementById("no-btn");
-
-      sub.innerText = noMessages[Math.min(noCount, noMessages.length - 1)];
-      noCount++;
-      yesScale += 0.28;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      if (noCount >= 5) {
-        noBtn.classList.add("hidden");
-      }
+      const btn = document.getElementById("no-btn");
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * 60 + 20 + "%";
+      btn.style.left = Math.random() * 60 + 20 + "%";
     }
 
     function sayYes() {
       document.getElementById("step-question").classList.add("hidden");
       document.getElementById("step-letter").classList.remove("hidden");
-      startHearts();
+      spawnHearts();
     }
 
-    function startHearts() {
-      const emojis = ["❣️", "❤️", "🌹", "✨", "🥰"];
-      setInterval(() => {
+    function spawnHearts() {
+      for(let i=0; i<30; i++) {
         const h = document.createElement("div");
         h.className = "heart";
-        h.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-        h.style.left = Math.random() * 100 + "vw";
-        h.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        h.innerText = i%2==0 ? "❣️" : "❤️";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.animationDuration = Math.random()*3 + 2 + "s";
         document.body.appendChild(h);
-        setTimeout(() => h.remove(), 6000);
-      }, 220);
+      }
     }
   </script>
 </body>

@@ -9,222 +9,204 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at center, #2e0814 0%, #0d0104 100%);
-      color: #fff3e8;
-      overflow: hidden;
+      background: linear-gradient(135deg, #1f020c 0%, #0c0004 50%, #1a030b 100%);
+      color: #fff4eb;
+      overflow-x: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      padding: 20px;
     }
 
     .hidden { display: none !important; }
 
-    /* ممر الـ 3D الحقيقي */
-    #step-gallery {
-      position: fixed;
-      inset: 0;
+    /* ===== مرحلة فيلم السينما ===== */
+    #step-cinema {
+      width: 100%;
+      max-width: 900px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 20px 10px 25px;
-      z-index: 2;
+      gap: 20px;
     }
 
-    .corridor-header {
-      margin-bottom: 10px;
-      z-index: 20;
+    .cinema-header {
+      text-align: center;
+      margin-bottom: 5px;
     }
-    .corridor-header h1 {
-      font-size: 1.35rem;
-      color: #ffd1c4;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    .cinema-header h1 {
+      font-size: 1.8rem;
+      color: #ffe5df;
+      text-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
     }
-    .corridor-header p {
-      font-size: 0.85rem;
-      color: #ffb5a7;
+    .cinema-header p {
+      font-size: 0.95rem;
+      color: #ffb7b2;
     }
 
-    .scene-container {
+    /* شريط الفيلم */
+    .film-strip-container {
       position: relative;
       width: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      border-top: 4px dashed #ff4d6d;
+      border-bottom: 4px dashed #ff4d6d;
+      padding: 24px 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #ff4d6d rgba(0,0,0,0.3);
+    }
+    .film-strip-container::-webkit-scrollbar { height: 6px; }
+    .film-strip-container::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 4px; }
+
+    .film-strip {
+      display: flex;
+      gap: 18px;
+    }
+
+    .film-frame {
+      flex: 0 0 220px;
+      height: 310px;
+      background: #1e090f;
+      border: 3px solid #ff4d6d;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .film-frame:hover {
+      transform: scale(1.03) translateY(-5px);
+    }
+    .film-frame img {
+      width: 100%;
+      height: 78%;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid #330d19;
+    }
+    .frame-cap {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 900px;
-      overflow: hidden;
-    }
-
-    .tunnel-road {
-      position: absolute;
-      bottom: 0;
-      width: 80px;
-      height: 100%;
-      background: linear-gradient(to bottom, transparent, rgba(255, 181, 167, 0.15));
-      clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-    }
-
-    .tunnel-walls {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .wall-frame {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 140px;
-      height: 180px;
-      margin-top: -90px;
-      margin-left: -70px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 3px solid #ffcad4;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-      background: #1a050b;
-      backface-visibility: hidden;
-      transition: transform 0.6s ease, opacity 0.6s ease;
-    }
-
-    .wall-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .frame-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 8px 6px;
-      font-size: 0.75rem;
+      padding: 6px 10px;
+      font-size: 0.82rem;
       font-weight: 700;
-      background: rgba(0,0,0,0.75);
-      color: #fff;
+      color: #ffd7d2;
+      text-align: center;
     }
 
-    /* الشخصيات اللي ماشية في الممر */
-    .walking-figures {
-      position: absolute;
-      bottom: 10%;
-      z-index: 10;
-      pointer-events: none;
-      transition: transform 0.6s ease;
-    }
-    .figure-couple {
-      font-size: 2.2rem;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
-      animation: bounceCouple 2s infinite ease-in-out;
-    }
-    @keyframes bounceCouple {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .controls-bar {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      z-index: 20;
-    }
-    .btn-group {
+    .cinema-controls {
       display: flex;
       gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    /* الكروت */
+    /* ===== كروت الأسئلة والرسالة ===== */
     .card {
-      width: 90%;
-      max-width: 400px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 92%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(15px);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-      z-index: 5;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 0.9rem;
+      padding: 12px 26px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-primary {
-      background: linear-gradient(135deg, #ff477e, #b5179e);
+      background: linear-gradient(135deg, #ff4d6d, #b5179e);
       color: #fff;
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
     }
     .btn-secondary {
-      background: rgba(255,255,255,0.15);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .choice-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+      min-height: 80px;
+      position: relative;
     }
 
     .letter-box {
-      background: #fff8f6;
-      color: #2b0b12;
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 15px;
-      border: 2px dashed #f7a399;
+      background: #fff9f5;
+      color: #3b0d19;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 20px;
+      border: 2px dashed #e396a5;
       text-align: center;
+      line-height: 2;
     }
-    .letter-box p { line-height: 1.8; font-size: 0.95rem; }
 
     .heart {
       position: fixed;
       top: -20px;
-      font-size: 20px;
+      font-size: 24px;
       pointer-events: none;
       animation: floatHeart linear forwards;
+      z-index: 99;
     }
     @keyframes floatHeart {
-      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+      to { transform: translateY(115vh) rotate(360deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- المرحلة 1: ممر الـ 3D -->
-  <div id="step-gallery">
-    <div class="corridor-header">
-      <h1>ممر ذكرياتنا سوا ❣️</h1>
-      <p id="mem-number">1 / 26</p>
+  <!-- المرحلة 1: شريط فيلم السينما -->
+  <div id="step-cinema">
+    <div class="cinema-header">
+      <h1>شريط ذكرياتنا سوا 🎬❣️</h1>
+      <p>اسحب الشريط يمين وشمال وشوف حكايتنا</p>
     </div>
 
-    <div class="scene-container">
-      <div class="tunnel-road"></div>
-      <div class="tunnel-walls" id="tunnel"></div>
-      <div class="walking-figures" id="figures">
-        <div class="figure-couple">🚶‍♂️‍❤️‍🚶‍♀️</div>
-      </div>
+    <div class="film-strip-container" id="cinema-strip">
+      <div class="film-strip" id="strip"></div>
     </div>
 
-    <div class="controls-bar">
-      <div class="btn-group">
-        <button class="btn btn-secondary" onclick="moveStep(-1)">الوراء ➡️</button>
-        <button class="btn btn-primary" onclick="moveStep(1)">القدام ⬅️</button>
-      </div>
-      <button class="btn btn-secondary" style="font-size:0.75rem; padding:6px 14px;" onclick="skipToQuestion()">تخطي للسؤال ⏭️</button>
+    <div class="cinema-controls">
+      <button class="btn btn-secondary" onclick="scrollFilm(-350)">السابق ⏪</button>
+      <button class="btn btn-primary" onclick="scrollFilm(350)">التالي ⏩</button>
+      <button class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px;" onclick="nextStep()">كملي المفاجأة ⏭️</button>
     </div>
   </div>
 
-  <!-- المرحلة 2: السؤال -->
+  <!-- المرحلة 2: سؤال الارتباط -->
   <div id="step-question" class="card hidden">
-    <h2>سؤال مهم من حمودي 😌❣️</h2>
-    <p style="margin-top:10px; font-size:1.1rem;">بتحبيني يا ملوكتي؟</p>
-    <div style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+    <h2 style="font-size: 1.6rem; color: #ffe5df;">سؤال مهم من حمودي 😌❣️</h2>
+    <p style="margin-top: 12px; font-size: 1.15rem; color: #ffb7b2;">بتحبيني يا ملوكتي؟</p>
+
+    <div class="choice-box">
       <button id="yes-btn" class="btn btn-primary" onclick="sayYes()">أكيد بحبك ❣️</button>
       <button id="no-btn" class="btn btn-secondary" onclick="sayNo()">لأ</button>
     </div>
@@ -232,7 +214,7 @@
 
   <!-- المرحلة 3: الرسالة -->
   <div id="step-letter" class="card hidden">
-    <h2>كنت عارف إنك هتدوسي أيوة 😌❣️</h2>
+    <h2 style="font-size: 1.5rem; color: #ffe5df;">كنت عارف إنك هتدوسي أيوة 😌❣️</h2>
     <div class="letter-box">
       <p>
         ملوكتي حبيبتي،<br>
@@ -274,70 +256,33 @@
       { img: "https://i.postimg.cc/XYMPjBqd/IMG-9711.jpg", cap: "ولسه الجاي أحلى ❣️✨" }
     ];
 
-    const tunnel = document.getElementById("tunnel");
-    const figBox = document.getElementById("figures");
-    const numEl = document.getElementById("mem-number");
-    let currentStep = 0;
+    const strip = document.getElementById("strip");
 
-    const frames = memories.map((m, i) => {
-      const el = document.createElement("div");
-      el.className = "wall-frame";
-      el.innerHTML = `<img src="${m.img}"><div class="frame-caption">${m.cap}</div>`;
-      tunnel.appendChild(el);
-      return el;
+    // بناء شريط السينما
+    memories.forEach(m => {
+      const frame = document.createElement("div");
+      frame.className = "film-frame";
+      frame.innerHTML = `
+        <img src="${m.img}" alt="memory" loading="lazy">
+        <div class="frame-cap">${m.cap}</div>
+      `;
+      strip.appendChild(frame);
     });
 
-    function updateView() {
-      numEl.innerText = `${currentStep + 1} / ${memories.length}`;
-      
-      const figX = (currentStep / Math.max(1, memories.length - 1)) * 260 - 130;
-      figBox.style.transform = `translateX(${figX}px)`;
-
-      frames.forEach((el, index) => {
-        const offset = index - currentStep;
-        
-        if (offset < 0) {
-          el.style.transform = `translate3d(0, 0, 500px) scale(1.4)`;
-          el.style.opacity = "0";
-        } else if (offset === 0) {
-          el.style.transform = `translate3d(0, 5px, 0) scale(1.1)`;
-          el.style.opacity = "1";
-        } else {
-          const side = offset % 2 === 0 ? 1 : -1;
-          const xPos = side * (125 + Math.min(offset, 4) * 35);
-          const zPos = -offset * 320;
-          const rotY = side * -30;
-
-          el.style.transform = `translate3d(${xPos}px, -15px, ${zPos}px) rotateY(${rotY}deg)`;
-          el.style.opacity = offset > 6 ? "0" : Math.max(0.1, 1 - offset * 0.15);
-        }
-      });
+    function scrollFilm(amount) {
+      document.getElementById("cinema-strip").scrollBy({ left: amount, behavior: "smooth" });
     }
 
-    function moveStep(dir) {
-      if (dir > 0 && currentStep < memories.length - 1) {
-        currentStep++;
-        updateView();
-      } else if (dir < 0 && currentStep > 0) {
-        currentStep--;
-        updateView();
-      } else if (dir > 0 && currentStep >= memories.length - 1) {
-        skipToQuestion();
-      }
-    }
-
-    function skipToQuestion() {
-      document.getElementById("step-gallery").classList.add("hidden");
+    function nextStep() {
+      document.getElementById("step-cinema").classList.add("hidden");
       document.getElementById("step-question").classList.remove("hidden");
     }
 
-    updateView();
-
     function sayNo() {
       const btn = document.getElementById("no-btn");
-      btn.style.position = "absolute";
-      btn.style.top = Math.random() * 60 + 20 + "%";
-      btn.style.left = Math.random() * 60 + 20 + "%";
+      const randomX = (Math.random() - 0.5) * 220;
+      const randomY = (Math.random() - 0.5) * 120;
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
     }
 
     function sayYes() {
@@ -347,12 +292,12 @@
     }
 
     function spawnHearts() {
-      for(let i=0; i<30; i++) {
+      for(let i = 0; i < 35; i++) {
         const h = document.createElement("div");
         h.className = "heart";
-        h.innerText = i%2==0 ? "❣️" : "❤️";
-        h.style.left = Math.random()*100 + "vw";
-        h.style.animationDuration = Math.random()*3 + 2 + "s";
+        h.innerText = i % 2 === 0 ? "❣️" : "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = Math.random() * 3 + 2.5 + "s";
         document.body.appendChild(h);
       }
     }

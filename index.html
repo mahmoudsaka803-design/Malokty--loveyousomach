@@ -2,100 +2,146 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>To My Favorite Person ❣️</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #521020 0%, #1f0308 100%);
+      background: radial-gradient(circle at center, #4a0d1c 0%, #160206 100%);
       color: #fff3e8;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       text-align: center;
-      padding: 20px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(12px);
-      border-radius: 24px;
-      padding: 26px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      position: relative;
-      z-index: 2;
-      animation: fadeIn 0.7s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .hidden { display: none !important; }
 
-    h1 { font-size: 1.5rem; margin-bottom: 8px; color: #ffe3cc; }
-    p { font-size: 0.98rem; line-height: 1.8; color: #f7dfd0; }
+    /* ===== مرحلة الممر الـ 3D ===== */
+    #step-gallery {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 16px 32px;
+      z-index: 2;
+    }
 
-    /* معرض الصور 3D */
-    .gallery-stage {
-      perspective: 900px;
-      height: 300px;
+    .corridor-header h1 {
+      font-size: 1.5rem;
+      color: #ffe3cc;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+    }
+    .corridor-header p {
+      font-size: 0.92rem;
+      color: #f7dfd0;
+      opacity: 0.9;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      perspective: 750px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 16px 0;
-      position: relative;
     }
-    .memory-slide {
-      width: 235px;
-      height: 280px;
-      border-radius: 18px;
+
+    .corridor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .frame-3d {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 190px;
+      height: 245px;
+      margin-left: -95px;
+      margin-top: -122px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-      background: #2b0910;
-      position: relative;
-      transform: rotateY(-6deg) translateZ(10px);
-      transition: all 0.4s ease;
+      border: 3px solid rgba(255, 240, 230, 0.9);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+      background: #24070d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
     }
-    .memory-slide img {
+    .frame-3d img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .memory-caption {
+    .frame-cap {
       position: absolute;
       bottom: 0; left: 0; right: 0;
+      padding: 14px 8px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
       background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      padding: 18px 10px 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      color: #fff;
+    }
+
+    .corridor-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== باقي الكروت ===== */
+    .card {
+      width: 92%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 5;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 11px 24px;
-      font-size: 0.98rem;
+      padding: 11px 22px;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s ease;
-      margin: 5px;
     }
     .btn-primary {
       background: linear-gradient(135deg, #ff4d6d, #c9184a);
       color: #fff;
       box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
     }
-    .btn-primary:hover { transform: scale(1.05); }
     .btn-secondary {
       background: rgba(255,255,255,0.14);
       color: #fff;
@@ -123,10 +169,9 @@
       max-height: 360px;
       overflow-y: auto;
     }
-    .letter-box h2 { color: #9e1b32; margin-bottom: 10px; font-size: 1.35rem; }
-    .letter-box p { color: #3a121a; font-size: 0.98rem; line-height: 1.9; }
+    .letter-box h2 { color: #9e1b32; margin-bottom: 10px; font-size: 1.3rem; }
+    .letter-box p { color: #3a121a; font-size: 0.96rem; line-height: 1.9; }
 
-    /* القلوب المتساقطة */
     .heart {
       position: fixed;
       top: -20px;
@@ -142,22 +187,23 @@
 </head>
 <body>
 
-  <!-- المرحلة 1: معرض الذكريات -->
-  <div id="step-gallery" class="card">
-    <h1>أحلى صدفة في حياتي ❣️</h1>
-    <p>تعالي نلف لفة في ذكرياتنا قبل السؤال المهم…</p>
-
-    <div class="gallery-stage">
-      <div class="memory-slide" onclick="nextMemory()" style="cursor:pointer;">
-        <img id="mem-img" src="https://i.postimg.cc/JzwFrH0L/IMG-1514.jpg" alt="memory">
-        <div id="mem-cap" class="memory-caption">بداية حكايتنا الحلوة ❣️</div>
-      </div>
+  <!-- المرحلة 1: ممر الذكريات الـ 3D -->
+  <div id="step-gallery">
+    <div class="corridor-header">
+      <h1>أحلى صدفة في حياتي ❣️</h1>
+      <p id="mem-counter">1 / 26</p>
     </div>
 
-    <div id="mem-counter" style="font-size:0.85rem; opacity:0.8; margin-bottom:8px;">1 / 26</div>
-    <div>
-      <button class="btn btn-primary" onclick="nextMemory()">الذكرى اللي بعدها ⬅️</button>
-      <button class="btn btn-secondary" onclick="goToQuestion()">تخطي للسؤال ⏭️</button>
+    <div class="scene" id="scene">
+      <div class="corridor" id="corridor"></div>
+    </div>
+
+    <div class="corridor-controls">
+      <div class="controls-row">
+        <button class="btn btn-secondary" onclick="prevMemory()">السابق ➡️</button>
+        <button class="btn btn-primary" onclick="nextMemory()">كملي الرحلة ⬅️</button>
+      </div>
+      <button class="btn btn-secondary" style="font-size:0.82rem; padding:7px 16px;" onclick="skipToQuestion()">تخطي للسؤال ⏭️</button>
     </div>
   </div>
 
@@ -194,38 +240,86 @@
     const memories = [
       { img: "https://i.postimg.cc/JzwFrH0L/IMG-1514.jpg", cap: "بداية حكايتنا الحلوة ❣️" },
       { img: "https://i.postimg.cc/2SptkLyV/IMG-1516.jpg", cap: "أحلى ضحكة في الدنيا 😍" },
-      { img: "https://i.postimg.cc/BnWzSP6r/IMG-1522.jpg", cap: "وجودك بيفرق في كل حاجة ❣️" },
-      { img: "https://i.postimg.cc/CLntpsFm/IMG-1864.jpg", cap: "كل صورة معاكِ ليها حكاية ❣️" },
-      { img: "https://i.postimg.cc/3J06QFKb/IMG-1865.jpg", cap: "ملوكتي القمر 😌❣️" },
-      { img: "https://i.postimg.cc/7YJcrnxW/IMG-2122.jpg", cap: "أيامنا سوا ملهاش مثيل ✨" },
-      { img: "https://i.postimg.cc/sxqNZvJL/IMG-3055.jpg", cap: "بتفرحيني من أقل حاجة ❣️" },
-      { img: "https://i.postimg.cc/bNSMf9zM/IMG-3389.jpg", cap: "ضحكتك دي إدمان 😂❣️" },
-      { img: "https://i.postimg.cc/d3pxTL92/IMG-3423.jpg", cap: "أحلى وأحن قلب ❣️" },
-      { img: "https://i.postimg.cc/j2mFJLhM/IMG-3425.jpg", cap: "ونسي في الدنيا دي 🥰" },
-      { img: "https://i.postimg.cc/NMNVBN2G/IMG-3536.jpg", cap: "لحظة مش هتتنسي ❣️" },
-      { img: "https://i.postimg.cc/MHvLTy12/IMG-3540.jpg", cap: "دايماً منورة حياتي ✨" },
-      { img: "https://i.postimg.cc/26HJrHLC/IMG-3574.jpg", cap: "حبيبتي وبنتي ومزتي 😌❣️" },
-      { img: "https://i.postimg.cc/wvWPgWyn/IMG-3576.jpg", cap: "كل ما أشوفك ببتسم ❣️" },
-      { img: "https://i.postimg.cc/bwbKkHWb/IMG-3918.jpg", cap: "ربنا يديمنا لبعض ❣️" },
-      { img: "https://i.postimg.cc/Pqj04vnM/IMG-3923.jpg", cap: "تفاصيلنا الصغيرة هي الأحلى 😍" },
-      { img: "https://i.postimg.cc/ncNyXwRC/IMG-3924.jpg", cap: "مفيش زيك في الدنيا ❣️" },
-      { img: "https://i.postimg.cc/BnDdHckj/IMG-3925.jpg", cap: "بموت فيكِ وفي جنانك 😂❣️" },
-          ];
+      { img: "https://i.postimg.cc/BnWzSP6r/IMG-1522.jpg", cap: "ذكرياتنا سوا ❣️" },
+      { img: "https://i.postimg.cc/CLntpsFm/IMG-1864.jpg", cap: "كل يوم معاكي أحلى ✨" },
+      { img: "https://i.postimg.cc/3J06QFKb/IMG-1865.jpg", cap: "ضحكتك بتهون الدنيا 🥰" },
+      { img: "https://i.postimg.cc/7YJcrnxW/IMG-2122.jpg", cap: "مفيش زيك يا ملوكتي ❣️" },
+      { img: "https://i.postimg.cc/sxqNZvJL/IMG-3055.jpg", cap: "أحلى صدفة في حياتي ❤️" },
+      { img: "https://i.postimg.cc/bNSMf9zM/IMG-3389.jpg", cap: "الونس كله معاكي 🌹" },
+      { img: "https://i.postimg.cc/d3pxTL92/IMG-3423.jpg", cap: "يوم ما يتنسيش ✨" },
+      { img: "https://i.postimg.cc/j2mFJLhM/IMG-3425.jpg", cap: "حكايتنا ملهاش نهاية ❣️" },
+      { img: "https://i.postimg.cc/NMNVBN2G/IMG-3536.jpg", cap: "أجمل تفاصيل يومي 😍" },
+      { img: "https://i.postimg.cc/MHvLTy12/IMG-3540.jpg", cap: "معاكي الدنيا أحلى ❣️" },
+      { img: "https://i.postimg.cc/26HJrHLC/IMG-3574.jpg", cap: "ربنا يخليكي ليا ❤️" },
+      { img: "https://i.postimg.cc/wvWPgWyn/IMG-3576.jpg", cap: "دايماً في قلبي 🥰" },
+      { img: "https://i.postimg.cc/bwbKkHWb/IMG-3918.jpg", cap: "لقطة من القلب ❣️" },
+      { img: "https://i.postimg.cc/Pqj04vnM/IMG-3923.jpg", cap: "سند وونس ✨" },
+      { img: "https://i.postimg.cc/ncNyXwRC/IMG-3924.jpg", cap: "أحلى ملوكتي في الدنيا 🌹" },
+      { img: "https://i.postimg.cc/BnDdHckj/IMG-3925.jpg", cap: "حب يكبر كل يوم ❣️" },
+      { img: "https://i.postimg.cc/ZYstSq6T/IMG-4070.png", cap: "ذكرى عزيزة أوي ❤️" },
+      { img: "https://i.postimg.cc/xTkrTSPv/IMG-4085.jpg", cap: "مفيش أغلى منك 😍" },
+      { img: "https://i.postimg.cc/KvKXvy55/IMG-4088.jpg", cap: "معاكي بحس إني في بيتي ❣️" },
+      { img: "https://i.postimg.cc/SNHBntZ3/IMG-4091.jpg", cap: "كل لحظة معاكي نعمة ✨" },
+      { img: "https://i.postimg.cc/zXLmX1k6/IMG-4096.jpg", cap: "عيونك أحلى حاجة 🥰" },
+      { img: "https://i.postimg.cc/gjTfqMGg/IMG-4297.jpg", cap: "ضحكة من القلب ❣️" },
+      { img: "https://i.postimg.cc/4xC0fHyH/IMG-9704.jpg", cap: "سوا دايماً إن شاء الله ❤️" },
+      { img: "https://i.postimg.cc/XYMPjBqd/IMG-9711.jpg", cap: "ولسه الجاي أحلى وأحلى ❣️✨" }
+    ];
 
-    let currentMem = 0;
+    const corridor = document.getElementById("corridor");
+    const counterEl = document.getElementById("mem-counter");
+    let current = 0;
+
+    const frames = memories.map((m) => {
+      const el = document.createElement("div");
+      el.className = "frame-3d";
+      el.innerHTML = `<img src="${m.img}" alt="memory"><div class="frame-cap">${m.cap}</div>`;
+      corridor.appendChild(el);
+      return el;
+    });
+
+    function renderCorridor() {
+      counterEl.innerText = `${current + 1} / ${memories.length}`;
+      frames.forEach((el, i) => {
+        const diff = i - current;
+        if (diff < 0) {
+          el.style.transform = `translate3d(0px, 0px, 350px) scale(1.25)`;
+          el.style.opacity = "0";
+          el.style.zIndex = "0";
+          el.style.pointerEvents = "none";
+        } else if (diff === 0) {
+          el.style.transform = `translate3d(0px, 0px, 0px) rotateY(0deg)`;
+          el.style.opacity = "1";
+          el.style.zIndex = "100";
+          el.style.pointerEvents = "auto";
+        } else {
+          const side = i % 2 === 0 ? 1 : -1;
+          const x = side * (95 + Math.min(diff, 4) * 32);
+          const z = -diff * 240;
+          const rotY = side * -22;
+          const opacity = diff > 5 ? 0 : Math.max(0.18, 1 - diff * 0.2);
+
+          el.style.transform = `translate3d(${x}px, ${-diff * 8}px, ${z}px) rotateY(${rotY}deg)`;
+          el.style.opacity = opacity;
+          el.style.zIndex = String(100 - diff);
+          el.style.pointerEvents = "none";
+        }
+      });
+    }
 
     function nextMemory() {
-      currentMem++;
-      if (currentMem < memories.length) {
-        const slide = document.querySelector(".memory-slide");
-        if (slide) {
-          slide.style.transform = currentMem % 2 === 0 ? "rotateY(-6deg) scale(1.03)" : "rotateY(6deg) scale(1.03)";
-        }
-        document.getElementById("mem-img").src = memories[currentMem].img;
-        document.getElementById("mem-cap").innerText = memories[currentMem].cap || "ذكرياتنا الحلوة ❣️";
-        document.getElementById("mem-counter").innerText = `${currentMem + 1} / ${memories.length}`;
+      if (current < memories.length - 1) {
+        current++;
+        renderCorridor();
       } else {
         skipToQuestion();
+      }
+    }
+
+    function prevMemory() {
+      if (current > 0) {
+        current--;
+        renderCorridor();
       }
     }
 
@@ -233,6 +327,8 @@
       document.getElementById("step-gallery").classList.add("hidden");
       document.getElementById("step-question").classList.remove("hidden");
     }
+
+    renderCorridor();
 
     const noMessages = [
       "متأكدة يا ملوكتي؟ 🤔",

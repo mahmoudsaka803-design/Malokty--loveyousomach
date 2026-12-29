@@ -210,4 +210,73 @@
       { img: "https://i.postimg.cc/Pqj04vnM/IMG-3923.jpg", cap: "تفاصيلنا الصغيرة هي الأحلى 😍" },
       { img: "https://i.postimg.cc/ncNyXwRC/IMG-3924.jpg", cap: "مفيش زيك في الدنيا ❣️" },
       { img: "https://i.postimg.cc/BnDdHckj/IMG-3925.jpg", cap: "بموت فيكِ وفي جنانك 😂❣️" },
-      { img: "
+          ];
+
+    let currentMem = 0;
+
+    function nextMemory() {
+      currentMem++;
+      if (currentMem < memories.length) {
+        const slide = document.querySelector(".memory-slide");
+        if (slide) {
+          slide.style.transform = currentMem % 2 === 0 ? "rotateY(-6deg) scale(1.03)" : "rotateY(6deg) scale(1.03)";
+        }
+        document.getElementById("mem-img").src = memories[currentMem].img;
+        document.getElementById("mem-cap").innerText = memories[currentMem].cap || "ذكرياتنا الحلوة ❣️";
+        document.getElementById("mem-counter").innerText = `${currentMem + 1} / ${memories.length}`;
+      } else {
+        skipToQuestion();
+      }
+    }
+
+    function skipToQuestion() {
+      document.getElementById("step-gallery").classList.add("hidden");
+      document.getElementById("step-question").classList.remove("hidden");
+    }
+
+    const noMessages = [
+      "متأكدة يا ملوكتي؟ 🤔",
+      "فكري تاني كده! 🤨",
+      "بطلي دلع ودوسي أيوة 😂",
+      "خلاص مفيش مفر من حمودي 😌❣️",
+      "أنا قولتلك مفيش غير اختيار واحد! ❣️"
+    ];
+    let noCount = 0;
+    let yesScale = 1;
+
+    function sayNo() {
+      const sub = document.getElementById("question-sub");
+      const yesBtn = document.getElementById("yes-btn");
+      const noBtn = document.getElementById("no-btn");
+
+      sub.innerText = noMessages[Math.min(noCount, noMessages.length - 1)];
+      noCount++;
+      yesScale += 0.28;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noCount >= 5) {
+        noBtn.classList.add("hidden");
+      }
+    }
+
+    function sayYes() {
+      document.getElementById("step-question").classList.add("hidden");
+      document.getElementById("step-letter").classList.remove("hidden");
+      startHearts();
+    }
+
+    function startHearts() {
+      const emojis = ["❣️", "❤️", "🌹", "✨", "🥰"];
+      setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, 220);
+    }
+  </script>
+</body>
+</html>
